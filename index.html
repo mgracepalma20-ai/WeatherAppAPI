@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1 class="title">Weather</h1>
+
+      <div class="apikey-card card">
+        <label for="api-key-input" class="muted">OpenWeatherMap API key</label>
+        <div class="apikey-row">
+          <input id="api-key-input" placeholder="Paste your OpenWeatherMap API key" aria-label="API key" />
+          <button id="save-key">Save key</button>
+          <button id="clear-key" class="ghost">Clear</button>
+        </div>
+        <p class="muted small">You can get a free key at <a href="https://openweathermap.org/api" target="_blank" rel="noopener">openweathermap.org</a>.</p>
+      </div>
+
+      <form id="search-form" class="search">
+        <input id="city-input" placeholder="Enter city (e.g. London)" aria-label="City name" />
+        <button type="submit">Search</button>
+        <button type="button" id="loc-btn" title="Use my location">Use my location</button>
+      </form>
+      <section id="result" class="card hidden" aria-live="polite">
+        <div class="top">
+          <div class="location">
+            <h2 id="city">—</h2>
+            <p id="desc">—</p>
+          </div>
+          <img id="icon" alt="weather icon" src="" />
+        </div>
+
+        <div class="stats">
+          <div><strong>Temp:</strong> <span id="temp">—</span>°C</div>
+          <div><strong>Feels like:</strong> <span id="feels">—</span>°C</div>
+          <div><strong>Humidity:</strong> <span id="humidity">—</span>%</div>
+          <div><strong>Wind:</strong> <span id="wind">—</span> m/s</div>
+        </div>
+        <p id="error" class="error"></p>
+      </section>
+
+      <p class="note">Tip: Replace <code>YOUR_API_KEY</code> in `script.js` with your OpenWeatherMap API key.</p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
